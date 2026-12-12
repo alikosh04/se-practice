@@ -1,0 +1,40 @@
+# Local prototype draft: not a submission; Bolt and personal verification outstanding.
+schema: 1
+assignment: "sis-03"
+student:
+  name: Kanatbek Alizhan
+  student_id: ""
+  group: ""
+  github: alikosh04
+assistant:
+  tool: ChatGPT
+  model: GPT-6.2
+bolt:
+  model: ""
+  project_url: ""
+language:
+  name: python
+  path: A
+reuse:
+  python_v1: fresh
+  web_v1: fresh
+checker:
+  pass: 46
+  fail: 4
+  error: 5
+  commit: ""
+counts:
+  tests: 16
+  exchanges: 0
+  issues: 2
+  critique_decisions: 0
+  reflection_words: ""
+cases:
+  python_final_matches: 11
+  page_final_matches: 12 # local prototype only
+known_fails: [R3, B1, V2, X1, X2, X3, X4, X5, Q1]
+honesty:
+  v1_unedited: ""
+  screenshots_unedited: ""
+  results_observed: ""
+  ai_usage_disclosed: yes
