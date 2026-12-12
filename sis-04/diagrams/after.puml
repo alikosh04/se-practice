@@ -1,0 +1,14 @@
+@startuml
+component "main.ts" as Main
+component "App.ts (UI)" as App
+component "rooms.ts" as Rooms
+component "booking.ts" as Booking
+component "filter.ts" as Filter
+component "index.css" as CSS
+Main --> App
+App --> Rooms
+App --> Booking
+App --> Filter
+Booking ..> Rooms : types
+Filter ..> Rooms : types
+@enduml
