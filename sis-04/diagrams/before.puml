@@ -1,0 +1,7 @@
+@startuml
+component "main.tsx" as Main
+component "App.tsx\nRoom data, rules, time helpers, UI" as App
+component "index.css" as CSS
+Main --> App
+Main --> CSS
+@enduml
