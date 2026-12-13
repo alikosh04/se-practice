@@ -1,0 +1,56 @@
+diff --git a/sis-05/project/README.md b/sis-05/project/README.md
+index 777fa30..7093b0e 100644
+--- a/sis-05/project/README.md
++++ b/sis-05/project/README.md
+@@ -1,6 +1,6 @@
+ # Pocket Expenses
+ 
+-A small in-memory expense tracker. Amounts are positive integer cents. It adds expenses and calculates overall and category totals. No external services or third-party packages.
++A small in-memory expense tracker. Amounts are positive integer cents. Categories must be nonblank text. It adds expenses and calculates overall and category totals. No external services or third-party packages.
+ 
+ ## Setup and commands
+ 
+diff --git a/sis-05/project/expenses.py b/sis-05/project/expenses.py
+index 138e749..e479f1a 100644
+--- a/sis-05/project/expenses.py
++++ b/sis-05/project/expenses.py
+@@ -6,6 +6,8 @@ def add_expense(entries, category, cents):
+         raise ValueError("amount must be integer cents")
+     if cents <= 0:
+         raise ValueError("amount must be positive")
++    if not isinstance(category, str) or not category.strip():
++        raise ValueError("category must be nonblank text")
+     entries.append((category, cents))
+ 
+ 
+diff --git a/sis-05/project/test_expenses.py b/sis-05/project/test_expenses.py
+index 297a48f..bfc33cf 100644
+--- a/sis-05/project/test_expenses.py
++++ b/sis-05/project/test_expenses.py
+@@ -29,6 +29,26 @@ class ExpenseTests(unittest.TestCase):
+         add_expense(entries, "food", 10 ** 18)
+         self.assertEqual(total(entries), 10 ** 18)
+ 
++    def test_R2_blank_category_rejected(self):
++        for category in ("", "   ", "\t\n", None, 42):
++            with self.subTest(category=category):
++                entries = [("food", 1200)]
++                with self.assertRaises(ValueError):
++                    add_expense(entries, category, 100)
++                self.assertEqual(entries, [("food", 1200)])
++
++    def test_R2_valid_unicode_category(self):
++        entries = []
++        add_expense(entries, "Азық-түлік", 300)
++        self.assertEqual(category_total(entries, "Азық-түлік"), 300)
++
++    def test_R2_category_matching_is_exact(self):
++        entries = []
++        add_expense(entries, "Food", 100)
++        add_expense(entries, "food", 200)
++        self.assertEqual(category_total(entries, "food"), 200)
++        self.assertEqual(category_total(entries, "unknown"), 0)
++
+     def test_total(self):
+         self.assertEqual(total([("food", 1200), ("travel", 800)]), 2000)
+ 

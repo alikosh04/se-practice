@@ -1,0 +1,10 @@
+test_add_expense (test_expenses.ExpenseTests.test_add_expense) ... ok
+test_category_total (test_expenses.ExpenseTests.test_category_total) ... ok
+test_total (test_expenses.ExpenseTests.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+Total: 2000 cents
+Food: 1200 cents

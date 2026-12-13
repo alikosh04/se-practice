@@ -1,0 +1,56 @@
+test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) ... 
+  test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category='') ... FAIL
+  test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category='   ') ... FAIL
+  test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category='\t\n') ... FAIL
+  test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category=None) ... FAIL
+  test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category=42) ... FAIL
+
+======================================================================
+FAIL: test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aliikosshhh52/Desktop/se-practice/sis-05/project/test_expenses.py", line 36, in test_R2_blank_category_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category='   ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aliikosshhh52/Desktop/se-practice/sis-05/project/test_expenses.py", line 36, in test_R2_blank_category_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category='\t\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aliikosshhh52/Desktop/se-practice/sis-05/project/test_expenses.py", line 36, in test_R2_blank_category_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aliikosshhh52/Desktop/se-practice/sis-05/project/test_expenses.py", line 36, in test_R2_blank_category_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) (category=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aliikosshhh52/Desktop/se-practice/sis-05/project/test_expenses.py", line 36, in test_R2_blank_category_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=5)

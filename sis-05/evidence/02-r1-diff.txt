@@ -1,0 +1,57 @@
+diff --git a/sis-05/project/README.md b/sis-05/project/README.md
+index 4b934a1..777fa30 100644
+--- a/sis-05/project/README.md
++++ b/sis-05/project/README.md
+@@ -1,6 +1,6 @@
+ # Pocket Expenses
+ 
+-A small in-memory expense tracker. Amounts are integer cents. It adds expenses and calculates overall and category totals. No external services or third-party packages.
++A small in-memory expense tracker. Amounts are positive integer cents. It adds expenses and calculates overall and category totals. No external services or third-party packages.
+ 
+ ## Setup and commands
+ 
+diff --git a/sis-05/project/expenses.py b/sis-05/project/expenses.py
+index 97f2111..138e749 100644
+--- a/sis-05/project/expenses.py
++++ b/sis-05/project/expenses.py
+@@ -4,6 +4,8 @@
+ def add_expense(entries, category, cents):
+     if type(cents) is not int:
+         raise ValueError("amount must be integer cents")
++    if cents <= 0:
++        raise ValueError("amount must be positive")
+     entries.append((category, cents))
+ 
+ 
+diff --git a/sis-05/project/test_expenses.py b/sis-05/project/test_expenses.py
+index 5cb3f04..297a48f 100644
+--- a/sis-05/project/test_expenses.py
++++ b/sis-05/project/test_expenses.py
+@@ -8,6 +8,27 @@ class ExpenseTests(unittest.TestCase):
+         add_expense(entries, "food", 1200)
+         self.assertEqual(entries, [("food", 1200)])
+ 
++    def test_R1_negative_amount_rejected(self):
++        for amount in (-100, -1, 0):
++            with self.subTest(amount=amount):
++                entries = [("food", 1200)]
++                with self.assertRaises(ValueError):
++                    add_expense(entries, "food", amount)
++                self.assertEqual(entries, [("food", 1200)])
++
++    def test_R1_noninteger_amount_rejected(self):
++        for amount in (True, 1.5, "100", None):
++            with self.subTest(amount=amount):
++                entries = []
++                with self.assertRaises(ValueError):
++                    add_expense(entries, "food", amount)
++                self.assertEqual(entries, [])
++
++    def test_R1_large_positive_amount(self):
++        entries = []
++        add_expense(entries, "food", 10 ** 18)
++        self.assertEqual(total(entries), 10 ** 18)
++
+     def test_total(self):
+         self.assertEqual(total([("food", 1200), ("travel", 800)]), 2000)
+ 
