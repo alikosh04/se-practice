@@ -1,0 +1,16 @@
+test_R1_large_positive_amount (test_expenses.ExpenseTests.test_R1_large_positive_amount) ... ok
+test_R1_negative_amount_rejected (test_expenses.ExpenseTests.test_R1_negative_amount_rejected) ... ok
+test_R1_noninteger_amount_rejected (test_expenses.ExpenseTests.test_R1_noninteger_amount_rejected) ... ok
+test_R2_blank_category_rejected (test_expenses.ExpenseTests.test_R2_blank_category_rejected) ... ok
+test_R2_category_matching_is_exact (test_expenses.ExpenseTests.test_R2_category_matching_is_exact) ... ok
+test_R2_valid_unicode_category (test_expenses.ExpenseTests.test_R2_valid_unicode_category) ... ok
+test_add_expense (test_expenses.ExpenseTests.test_add_expense) ... ok
+test_category_total (test_expenses.ExpenseTests.test_category_total) ... ok
+test_total (test_expenses.ExpenseTests.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+Total: 2000 cents
+Food: 1200 cents
