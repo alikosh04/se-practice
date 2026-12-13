@@ -1,0 +1,14 @@
+[
+ ["T1","normal",3,10,"AVAILABLE"],
+ ["T2","boundary",1,10,"AVAILABLE"],
+ ["T3","boundary",100,100,"AVAILABLE"],
+ ["T4","boundary",101,100,"INVALID QUANTITY"],
+ ["T5","invalid",0,10,"INVALID QUANTITY"],
+ ["T6","invalid",2.5,10,"INVALID QUANTITY"],
+ ["T7","invalid",null,10,"INVALID QUANTITY"],
+ ["T8","normal",8,5,"NOT ENOUGH STOCK"],
+ ["T9","repeated",3,10,"AVAILABLE"],
+ ["T10","error",3,null,"STOCK UNAVAILABLE"],
+ ["T11","invalid","abc",10,"INVALID QUANTITY"],
+ ["T12","error",3,-1,"STOCK UNAVAILABLE"]
+]
