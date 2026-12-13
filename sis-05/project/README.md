@@ -1,6 +1,6 @@
 # Pocket Expenses
 
-A small in-memory expense tracker. Amounts are positive integer cents. It adds expenses and calculates overall and category totals. No external services or third-party packages.
+A small in-memory expense tracker. Amounts are positive integer cents. Categories must be nonblank text. It adds expenses and calculates overall and category totals. No external services or third-party packages.
 
 ## Setup and commands
 

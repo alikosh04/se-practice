@@ -6,6 +6,8 @@ def add_expense(entries, category, cents):
         raise ValueError("amount must be integer cents")
     if cents <= 0:
         raise ValueError("amount must be positive")
+    if not isinstance(category, str) or not category.strip():
+        raise ValueError("category must be nonblank text")
     entries.append((category, cents))
 
 
