@@ -1,0 +1,13 @@
+--- a/code/validate.js
++++ b/code/validate.js
+@@ -1,8 +1,9 @@
+ export function validQuantity(raw) {
+   const n = Number(raw);
+-  return Number.isFinite(n) && n >= 1 && n <= 100;
++  return Number.isInteger(n) && n >= 1 && n <= 100;
+ }
+ export function validStock(raw) {
++  if (raw == null || String(raw).trim() === '') return false;
+   const n = Number(raw);
+   return Number.isInteger(n) && n >= 0 && n <= 100;
+ }
