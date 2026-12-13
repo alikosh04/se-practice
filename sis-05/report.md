@@ -1,7 +1,7 @@
 # SIS #05 — Report
 
 **Name:** Kanatbek Alizhan
-**Group:**
+**Group:** Monday 16-19
 **Date:** 2026-12-13
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
