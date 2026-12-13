@@ -4,6 +4,8 @@
 def add_expense(entries, category, cents):
     if type(cents) is not int:
         raise ValueError("amount must be integer cents")
+    if cents <= 0:
+        raise ValueError("amount must be positive")
     entries.append((category, cents))
 
 

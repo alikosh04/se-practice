@@ -8,6 +8,27 @@ class ExpenseTests(unittest.TestCase):
         add_expense(entries, "food", 1200)
         self.assertEqual(entries, [("food", 1200)])
 
+    def test_R1_negative_amount_rejected(self):
+        for amount in (-100, -1, 0):
+            with self.subTest(amount=amount):
+                entries = [("food", 1200)]
+                with self.assertRaises(ValueError):
+                    add_expense(entries, "food", amount)
+                self.assertEqual(entries, [("food", 1200)])
+
+    def test_R1_noninteger_amount_rejected(self):
+        for amount in (True, 1.5, "100", None):
+            with self.subTest(amount=amount):
+                entries = []
+                with self.assertRaises(ValueError):
+                    add_expense(entries, "food", amount)
+                self.assertEqual(entries, [])
+
+    def test_R1_large_positive_amount(self):
+        entries = []
+        add_expense(entries, "food", 10 ** 18)
+        self.assertEqual(total(entries), 10 ** 18)
+
     def test_total(self):
         self.assertEqual(total([("food", 1200), ("travel", 800)]), 2000)
 
